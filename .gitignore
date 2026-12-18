@@ -1,0 +1,30 @@
+# Dataset: never commit (course rule, and it is ~900 MB)
+MachineLearningCVE/
+*.csv
+*.zip
+*.md5
+*.parquet
+data/
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model checkpoints and large outputs
+*.pt
+*.pth
+*.joblib
+
+# OS / editor junk
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

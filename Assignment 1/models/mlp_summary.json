@@ -1,0 +1,37 @@
+{
+  "config": {
+    "hidden": [
+      128,
+      64
+    ],
+    "dropout": 0.2,
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "batch_size": 2048,
+    "max_epochs": 40,
+    "patience": 5,
+    "pos_weight": 5.5416
+  },
+  "seeds": {
+    "42": {
+      "best_epoch": 21,
+      "val_PR_AUC": 0.99969,
+      "train_time_s": 296.1
+    },
+    "43": {
+      "best_epoch": 32,
+      "val_PR_AUC": 0.99971,
+      "train_time_s": 422.4
+    },
+    "44": {
+      "best_epoch": 39,
+      "val_PR_AUC": 0.99973,
+      "train_time_s": 476.4
+    }
+  },
+  "val_PR_AUC_mean": 0.99971,
+  "val_PR_AUC_std": 2e-05,
+  "n_params": 16641,
+  "train_time_s_mean": 398.3,
+  "inference_s_per_10k": 0.00687
+}

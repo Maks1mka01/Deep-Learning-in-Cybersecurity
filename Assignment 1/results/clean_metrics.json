@@ -1,0 +1,73 @@
+{
+  "threshold_rule": "maximum F1 on the validation set",
+  "test_rows": 329874,
+  "models": {
+    "Logistic regression": {
+      "PR-AUC": 0.9760447687448266,
+      "F1": 0.9339845974049324,
+      "precision": 0.9409491607293805,
+      "recall": 0.9271223749181986,
+      "FPR": 0.010499307561004412,
+      "ROC-AUC": 0.9957048854122896,
+      "FP": 2934.0,
+      "FN": 3675.0,
+      "train_time_s": 76.1,
+      "inference_s_per_10k": 0.0008367103814551664,
+      "threshold": 0.8244270086288452
+    },
+    "HistGradientBoosting": {
+      "PR-AUC": 0.9999317656530669,
+      "F1": 0.9972113886490617,
+      "precision": 0.9980731029002781,
+      "recall": 0.9963511610843397,
+      "FPR": 0.0003471141218191643,
+      "ROC-AUC": 0.9999865346017964,
+      "FP": 97.0,
+      "FN": 184.0,
+      "train_time_s": 77.3,
+      "inference_s_per_10k": 0.07241223618548132,
+      "threshold": 0.44005066766852885
+    },
+    "MLP (seed 42)": {
+      "PR-AUC": 0.9996673095021436,
+      "F1": 0.994011381354838,
+      "precision": 0.9956231099793093,
+      "recall": 0.992404862474468,
+      "FPR": 0.0007872691422702695,
+      "ROC-AUC": 0.9999315382963749,
+      "FP": 220.0,
+      "FN": 383.0,
+      "train_time_s": 296.1,
+      "inference_s_per_10k": 0.00699186962272316,
+      "threshold": 0.821136474609375
+    }
+  },
+  "settings": {
+    "logreg": {
+      "alpha": 0.1
+    },
+    "hgb": {
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 63
+    },
+    "mlp": {
+      "hidden": [
+        128,
+        64
+      ],
+      "dropout": 0.2,
+      "lr": 0.001,
+      "weight_decay": 1e-05,
+      "batch_size": 2048,
+      "max_epochs": 40,
+      "patience": 5,
+      "pos_weight": 5.5416
+    }
+  },
+  "mlp_test_PR_AUC_3_seeds": {
+    "mean": 0.9996938259160307,
+    "std": 2.329052692591666e-05
+  },
+  "best_model": "HistGradientBoosting",
+  "hardware": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel"
+}

@@ -28,3 +28,6 @@ desktop.ini
 .DS_Store
 .vscode/
 .idea/
+
+# Submission folder for Moodle (built from git archive)
+DLC_A1_submission/

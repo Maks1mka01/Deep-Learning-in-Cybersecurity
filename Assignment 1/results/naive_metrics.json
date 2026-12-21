@@ -12,7 +12,7 @@
     "test_rows": 424612
   },
   "threshold": 0.5274998053487612,
-  "train_time_s": 86.6,
+  "train_time_s": 81.1,
   "test_rows_with_exact_copy_in_train": 103806,
   "test_rows_with_same_features_in_train": 103843,
   "model": "HistGradientBoosting",

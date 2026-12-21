@@ -1,0 +1,23 @@
+{
+  "naive": {
+    "PR-AUC": 0.9992847625722158,
+    "F1": 0.9967869854996297,
+    "precision": 0.9958948411040968,
+    "recall": 0.9976807297332839,
+    "FPR": 0.0010089012068687402,
+    "ROC-AUC": 0.9998886138814318,
+    "accuracy": 0.9987329609149058,
+    "FP": 344,
+    "FN": 194,
+    "test_rows": 424612
+  },
+  "threshold": 0.5274998053487612,
+  "train_time_s": 86.6,
+  "test_rows_with_exact_copy_in_train": 103806,
+  "test_rows_with_same_features_in_train": 103843,
+  "model": "HistGradientBoosting",
+  "params": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 63
+  }
+}

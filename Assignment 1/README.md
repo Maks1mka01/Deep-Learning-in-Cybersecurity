@@ -42,6 +42,7 @@ Run the notebooks in this order, each top to bottom. Every notebook reads what t
 | `notebooks/03_baselines.ipynb` | 3. Logistic regression and gradient boosting | `data/processed/` | `models/logreg.joblib`, `models/hgb.joblib`, `models/baselines_summary.json` | ~5 min |
 | `notebooks/04_mlp.ipynb` | 4. MLP in PyTorch, 3 seeds | `data/processed/` | `models/mlp_seed*.pt`, `models/mlp_summary.json` | ~21 min |
 | `notebooks/05_evaluation.ipynb` | 5. Evaluation on the test set | all of the above | `results/clean_metrics.json` | ~1 min |
+| `notebooks/06_leakage.ipynb` | 6. Leakage experiment (naive pipeline) | raw CSVs, `results/clean_metrics.json` | `results/naive_metrics.json` | ~5 min |
 
 \* measured on the hardware listed below.
 

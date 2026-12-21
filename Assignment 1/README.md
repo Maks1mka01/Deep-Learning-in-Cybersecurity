@@ -29,9 +29,15 @@ jupyter notebook
 
 | Notebook | Task |
 |---|---|
-| `notebooks/01_audit.ipynb` | Task 1: data audit |
+| `notebooks/01_audit.ipynb` | Task 1: data audit (about 2 min) |
 
-More notebooks will be added for Tasks 2 to 6.
+More notebooks will be added for Tasks 2 to 6. Shared loading code is in `src/dlc_data.py`.
+
+To run a notebook top to bottom from the command line (from `Assignment 1/notebooks`):
+
+```powershell
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 01_audit.ipynb
+```
 
 ## Seeds
 

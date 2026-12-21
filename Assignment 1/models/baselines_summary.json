@@ -1,0 +1,21 @@
+{
+  "logreg": {
+    "params": {
+      "alpha": 0.1
+    },
+    "train_rows": 1539412,
+    "val_PR_AUC": 0.97773,
+    "train_time_s": 30.9,
+    "inference_s_per_10k": 0.0004
+  },
+  "hgb": {
+    "params": {
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 63
+    },
+    "train_rows": 1539412,
+    "val_PR_AUC": 0.99995,
+    "train_time_s": 19.3,
+    "inference_s_per_10k": 0.021
+  }
+}

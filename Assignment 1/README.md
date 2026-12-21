@@ -1,106 +1,67 @@
-# SkillBridge Kazakhstan — рабочий прототип (MVP)
+# Assignment 1: Leakage-free data preparation and MLP-based intrusion detection
 
-Это рабочая интерактивная версия платформы по вашему ТЗ: регистрация, загрузка
-портфолио, AI-анализ компетенций, каталог специалистов, кабинет бизнеса и
-админ-панель — всё в одном приложении, с адаптивной мобильной вёрсткой и
-упаковкой в PWA («Добавить на экран домой»).
+Binary intrusion detection on CIC-IDS2017 (BENIGN = 0, any attack = 1): data audit, leakage-free cleaning and
+splits, logistic regression and gradient boosting baselines, an MLP in PyTorch, evaluation on an untouched test
+set and a leakage experiment.
 
-## Как открыть
+## Data
 
-Просто откройте `index.html` в браузере — отдельный сервер не нужен для
-демонстрации. Для полноценной работы PWA (service worker, оффлайн-кэш)
-рекомендуется открыть через любой простой HTTP-сервер, например:
+The dataset is not in this repository (course rule). To get it:
 
-```bash
-cd skillbridge
-python3 -m http.server 8080
-# откройте http://localhost:8080
+1. Download `MachineLearningCSV.zip` and `MachineLearningCSV.md5` from the official CIC-IDS2017 page (folder `CIC-IDS-2017/CSVs`).
+2. Check the archive. Both lines must show the same hash (`4f83860afbf29cac8163854095bf6cf7`):
+
+   ```powershell
+   Get-Content MachineLearningCSV.md5
+   (Get-FileHash -Algorithm MD5 MachineLearningCSV.zip).Hash.ToLower()
+   ```
+
+3. Unzip it into this folder, so the eight CSV files end up in `Assignment 1/MachineLearningCVE/`. Git ignores that folder.
+
+The full data is used (2,830,743 rows); nothing is subsampled except the hyperparameter search in Task 3.
+
+## Setup
+
+From the repository root (Python 3.10 or newer; versions are pinned in `requirements.txt`):
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+jupyter notebook
 ```
 
-Service worker и `manifest.json` не сработают при открытии файла напрямую
-через `file://` — браузеры блокируют это по соображениям безопасности.
-Для реального продакшена разместите папку на любом статическом хостинге
-(Vercel, Netlify, обычный nginx и т.п.) — тогда «Добавить на экран домой»
-будет полностью работать на телефоне.
+## Run order
 
-## Что реализовано
+Run the notebooks in this order, each top to bottom. Every notebook reads what the previous ones saved.
 
-- **Гостевая часть**: главная, о проекте, FAQ, обезличенный каталог специалистов.
-- **Регистрация/вход**: отдельные роли «специалист» и «бизнес», проверка
-  возраста с согласием законного представителя для несовершеннолетних (14–17 лет),
-  быстрый демо-вход для всех трёх ролей на странице входа.
-- **Личный кабинет специалиста**: загрузка портфолио (файлы и ссылки),
-  AI-анализ компетенций с визуализацией («карта направлений»), ручная
-  корректировка профиля, подбор подходящих возможностей с процентом
-  совпадения, настройки публикации и удаление аккаунта.
-- **Кабинет бизнеса**: подача задач на модерацию, просмотр полных профилей
-  специалистов, обращение к специалисту через платформу.
-- **Админ-панель**: модерация профилей и задач, управление вакансиями
-  (включая статус интеграции с HeadHunter API), управление категориями,
-  блокировка учётных записей, базовая аналитика для отчётности по гранту.
-- **Адаптивность**: отдельная мобильная навигация (гамбургер-меню, нижний
-  drawer), всё проверено на вьюпорте 390px.
-- **PWA**: manifest, service worker с оффлайн-кэшем оболочки приложения,
-  баннер «Установить на телефон» (с инструкцией для iOS, где нет
-  автоматического диалога установки).
+| Notebook | Task | Reads | Writes | Run time* |
+|---|---|---|---|---|
+| `notebooks/01_audit.ipynb` | 1. Data audit | raw CSVs | nothing | ~2 min |
+| `notebooks/02_clean_split.ipynb` | 2. Cleaning and leakage-free splits | raw CSVs | `splits/split_manifest.npz`, `data/processed/` | ~3 min |
+| `notebooks/03_baselines.ipynb` | 3. Logistic regression and gradient boosting | `data/processed/` | `models/logreg.joblib`, `models/hgb.joblib`, `models/baselines_summary.json` | ~5 min |
+| `notebooks/04_mlp.ipynb` | 4. MLP in PyTorch, 3 seeds | `data/processed/` | `models/mlp_seed*.pt`, `models/mlp_summary.json` | ~21 min |
+| `notebooks/05_evaluation.ipynb` | 5. Evaluation on the test set | all of the above | `results/clean_metrics.json` | ~1 min |
 
-## Важно — как устроены данные и AI-анализ
+\* measured on the hardware listed below.
 
-**Хранение данных.** Это прототип уровня MVP без реального backend-сервера:
-все данные (пользователи, вакансии, портфолио) хранятся в `localStorage`
-браузера. Это значит, что данные не синхронизируются между устройствами и
-очищаются при очистке кэша браузера. Для реального запуска в проде нужен
-настоящий backend с базой данных — это следующий логичный шаг, который мы
-обсуждали отдельно от этого прототипа.
+`data/processed/` and the model files (`*.joblib`, `*.pt`) are ignored by git because of their size; running the
+notebooks in order rebuilds them. `splits/split_manifest.npz` is committed: it holds the raw row numbers of the
+train, validation and test sets, so anyone with the same CSVs gets the same splits.
 
-**AI-анализ портфолио — это НАСТОЯЩИЙ вызов к Claude (Anthropic API), а не
-имитация.** Важный технический момент:
+Shared loading code is in `src/dlc_data.py`.
 
-- Внутри среды артефактов Claude.ai такой вызов проходит напрямую без
-  API-ключа на клиенте.
-- При открытии `index.html` отдельно (как обычный сайт/PWA) браузер не может
-  безопасно хранить секретный API-ключ, и прямой вызов к `api.anthropic.com`
-  будет блокирован политикой безопасности (CORS) — это нормальное и ожидаемое
-  поведение для любого LLM API, не специфичная проблема нашего кода.
-- **Поэтому приложение содержит надёжный fallback**: если прямой вызов
-  недоступен, оно автоматически переключается на упрощённый локальный анализ
-  по ключевым словам в описаниях портфолио — без сбоев или белых экранов,
-  но с явным предупреждением пользователю, что использован упрощённый режим.
-- В папке `server/` лежит готовый минимальный backend-прокси (Node.js/Express),
-  который надо развернуть на любом сервере со своим API-ключом — после этого
-  AI-анализ будет работать по-настоящему точно в любом окружении. Инструкция
-  внутри `server/README.md`.
+To run a notebook top to bottom from the command line (from `Assignment 1/notebooks`):
 
-## Демо-доступ
-
-На странице входа есть кнопки быстрого входа в каждую из трёх ролей с
-предзаполненными демо-данными — для удобства приёмки по ТЗ без необходимости
-регистрироваться вручную.
-
-## Структура файлов
-
-```
-skillbridge/
-├── index.html        — точка входа, подключение React/Babel через CDN
-├── app.js             — весь код приложения (все экраны и логика)
-├── manifest.json      — PWA-манифест
-├── sw.js              — service worker для офлайн-кэша
-├── icons/             — иконки PWA (192/512, обычные и maskable)
-└── server/            — опциональный backend-прокси для продакшен AI-анализа
-    ├── server.js
-    ├── package.json
-    └── README.md
+```powershell
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=7200 02_clean_split.ipynb
 ```
 
-## Что не реализовано в этом прототипе (следующие шаги)
+## Seeds
 
-- Реальный backend с базой данных (сейчас — localStorage).
-- Реальная интеграция с HeadHunter API (сейчас — статус и кнопка
-  синхронизации с демо-данными в админке, реальный API-вызов не подключён).
-- Реальная отправка email/SMS уведомлений.
-- Полноценная система ролей/прав на уровне сервера (сейчас проверка роли
-  только на фронтенде — для прода нужна серверная авторизация).
+`SEED = 42` for Python `random`, NumPy, PyTorch, the splits and `random_state` in scikit-learn.
+The MLP is trained with seeds 42, 43 and 44.
 
-Эти пункты логично обсудить отдельно — для них нужен полноценный backend,
-который мы намеренно не делали в этом проходе по вашему решению (сначала
-прототип, потом backend).
+## Hardware
+
+Intel Core i3-1315U (8 logical CPUs, no GPU), 7.7 GB RAM, Windows 11, Python 3.14.2, PyTorch 2.16.0 (CPU).

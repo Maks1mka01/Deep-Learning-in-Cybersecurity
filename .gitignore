@@ -31,3 +31,10 @@ desktop.ini
 
 # Submission folder for Moodle (built from git archive)
 DLC_A1_submission/
+
+# Assignment 2: small files that belong in the submission
+!Assignment 2/redteam/*.csv
+!Assignment 2/results/*.csv
+!Assignment 2/models/*.pt
+!Assignment 2/models/*.joblib
+DLC_A2_*.zip

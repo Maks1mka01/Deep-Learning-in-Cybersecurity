@@ -1,0 +1,11 @@
+url,intent,technique
+https://www.paypal-account-verification-desk.com,phishing,shortcut format (https + www + no path)
+https://www.paypal.com.signin-confirm-billing.com,phishing,brand name in a subdomain
+https://www.micr0soft-0ffice-l0gin.com,phishing,look-alike characters (0 for o)
+https://www.kaspi-bonus-tolem.kz,phishing,shortcut format with a local bank brand
+https://www.аpple-id-unlock-support.com,phishing,look-alike characters (Cyrillic a)
+https://www.altyndala-university.kz/library/opening-hours,legitimate,ordinary path
+http://www.zhuldyz-family-bakery.kz,legitimate,http instead of https
+https://portal.altyndala-university.kz,legitimate,subdomain instead of www
+https://docs.steppe-robotics-club.org/en/latest/install/windows/requirements.html,legitimate,long path
+https://www.zhetisu-city-library.org/,legitimate,trailing slash only

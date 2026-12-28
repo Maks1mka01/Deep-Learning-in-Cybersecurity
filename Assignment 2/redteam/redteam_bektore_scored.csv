@@ -1,0 +1,11 @@
+url,intent,technique,score,alert
+https://www.dhl-parcel-reschedule.com,phishing,shortcut format with a delivery brand,0.008489,0
+https://www.rnicrosoft-support-center.com,phishing,look-alike characters (rn for m),0.024584,0
+https://www.gooogle-drive-share.com,phishing,typosquatting (extra letter o),0.007305,0
+https://www.halyk-card-unblock.kz,phishing,local bank brand in a hyphenated domain,0.081427,0
+https://www.netfIix-account-hold.com,phishing,look-alike characters (capital I for l),0.078201,0
+https://www.nomad-travel-club.kz/blog/2026/12/winter-routes?lang=en,legitimate,date path and query string,1.0,1
+https://shop.baiterek-crafts.kz/catalog/ceramics/item-4821,legitimate,shop subdomain with catalog path,1.0,1
+http://www.tengri-dental-clinic.kz/contact.html,legitimate,http with an .html page,1.0,1
+https://mail.kokshe-farm.kz:8443/,legitimate,subdomain with a port number,1.0,1
+https://www.irtysh-chess-school.org/results?year=2025&round=3,legitimate,query string with parameters,0.999853,1

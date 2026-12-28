@@ -1,3 +1,3 @@
-Maksat Makhmet: ... (commits ...)
-Nursat Sapar: ... (commits ...)
-Bektore Kerimkhan: ... (commits ...)
+Maksat Makhmet: Assignment 2: phishing URL CNN, HDFS log GRU, predict.py and report (commits 29de924)
+Nursat Sapar: Assignment 2: LSTM vs GRU comparison (commits cd10aee)
+Bektore Kerimkhan: Assignment 2: red team URLs and predict.py scoring (commits c7986333)

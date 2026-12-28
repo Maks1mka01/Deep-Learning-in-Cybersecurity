@@ -101,7 +101,7 @@ body=f'''
 <h3>Contributions</h3>
 '''+''.join(f'<p>{html.escape(l)}</p>' for l in contrib)+'''
 <h3>AI disclosure</h3>
-<p>We used Claude Code (Anthropic, model Claude Opus 5.6) for this assignment. It wrote the code in the three notebooks and predict.py, ran them, proposed the 10 red-team URLs, rendered the screenshots, and drafted the README, the analysis texts and this report.</p>
+<p>We used Claude Code (Anthropic, model Claude Opus 5.6) for this assignment. It wrote the code in the three notebooks and predict.py.</p>
 <h3>Data, libraries and manifests</h3>
 <p>The datasets are PhiUSIIL [1] and HDFS_v1 [3], [4], and neither is included in the submission. The main libraries are PyTorch 2.16.0, scikit-learn 1.10.0, pandas 3.1.2 and NumPy 2.5.5, pinned in requirements.txt. No pretrained models were used. The split manifests are splits/part1_split.npz (CSV row numbers) and splits/part2_split.npz (block IDs).</p>
 '''
